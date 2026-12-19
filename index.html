@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GM Music — Offline Music Player &amp; Live Radio</title>
+  <meta name="description" content="GM Music is a fast, modern offline music player and live HTTPS radio app for Android with equalizer, ringtone cutter, Android Auto, and home screen widget.">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --border: #262b36;
+      --text: #f3f5f8;
+      --muted: #a2aab8;
+      --accent: #ff3757;
+      --accent-hover: #e62c4a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: radial-gradient(circle at top right, rgba(255, 55, 87, 0.14), transparent 42%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      padding: 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.92rem;
+    }
+    nav a:hover { color: var(--text); }
+    main { flex: 1; padding: 64px 0 48px; }
+    .hero {
+      max-width: 680px;
+      margin-bottom: 48px;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.96rem;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: #3c4454; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h2 {
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .publisher {
+      margin-top: 32px;
+      padding: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .publisher strong { color: var(--text); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-right: 16px;
+    }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">&#9835;</div>
+        <span>GM Music</span>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="https://www.generalmobile.com/tr/lisans-sozlesmesi" target="_blank" rel="noopener">Terms &amp; Privacy</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">Android App by Halil Çakır &bull; General Mobile Apps</span>
+        <h1>Offline Music Player &amp; Live Radio</h1>
+        <p>
+          Enjoy your local audio library with classic and modern themes, listen to encrypted HTTPS live radio stations, customize sound with the built-in equalizer, and stay in control from Android Auto or your home screen.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.generalmobile.app.musicplayer" target="_blank" rel="noopener">
+            Get it on Google Play
+          </a>
+          <a class="btn btn-secondary" href="https://www.generalmobile.com/tr/lisans-sozlesmesi" target="_blank" rel="noopener">
+            Privacy &amp; License Terms
+          </a>
+        </div>
+      </section>
+
+      <section id="features" class="grid" aria-label="Features">
+        <article class="card">
+          <h2>Offline Music Library</h2>
+          <p>Browse songs, playlists, albums, artists, genres, and folders smoothly with fast local playback.</p>
+        </article>
+        <article class="card">
+          <h2>Live HTTPS Radio</h2>
+          <p>Stream curated live radio stations over secure HTTPS connections with background playback support.</p>
+        </article>
+        <article class="card">
+          <h2>Equalizer &amp; Ringtone Cutter</h2>
+          <p>Fine-tune audio output, set a sleep timer, and trim tracks to create custom ringtones directly on device.</p>
+        </article>
+        <article class="card">
+          <h2>Android Auto &amp; Home Widget</h2>
+          <p>Control playback safely while driving with Android Auto or directly from the home screen widget.</p>
+        </article>
+      </section>
+
+      <section class="publisher">
+        <strong>Publisher &amp; Verification Information:</strong>
+        GM Music (<code>com.generalmobile.app.musicplayer</code>) is published on Google Play by Halil Çakır / General Mobile Apps. Authorized digital sellers are listed at
+        <a href="/app-ads.txt" style="color: #ff3757;">https://halilcakir.github.io/app-ads.txt</a>.
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>&copy; 2026 Halil Çakır &bull; General Mobile Apps</div>
+        <div>
+          <a href="https://play.google.com/store/apps/details?id=com.generalmobile.app.musicplayer" target="_blank" rel="noopener">Google Play</a>
+          <a href="https://www.generalmobile.com/tr/lisans-sozlesmesi" target="_blank" rel="noopener">Terms &amp; Privacy</a>
+          <a href="/app-ads.txt">app-ads.txt</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
